@@ -318,14 +318,14 @@ export default function Board() {
             <h2 id="official-board-notice" className="text-xl font-bold leading-snug text-[#114634]">
               Official 2026-2027 Executive Board
             </h2>
-            <p className="mt-3 max-w-[65ch] text-base leading-7 text-[#3d4b43] lg:col-start-1">
-              This is the official roster for the 2026-2027 academic year. It took effect on September 1, 2026, and supersedes all prior rosters. Positions and titles not listed here are not recognized by ColorStack UTD.
+            <p className="mt-3 text-base leading-7 text-[#3d4b43] lg:col-span-2">
+              Effective September 1, 2026, this roster serves as the official and authoritative record of ColorStack UTD's Executive Board for the 2026-2027 academic year, superseding all previous rosters and leadership appointments.
             </p>
-            <p className="mt-3 max-w-[65ch] text-base font-bold leading-7 text-[#3d4b43] lg:col-start-1">
-              If someone claims to be a current Executive Board member and their name is not listed here, they're lying to you for aura points. Self-appointed titles, fabricated leadership positions, and unauthorized claims of Executive Board membership hold no legitimacy and will not be recognized under any circumstances.
+            <p className="mt-3 text-base leading-7 text-[#3d4b43] lg:col-span-2">
+              If someone claims to hold a current leadership position and their name or title does not appear on this roster, <strong>they're lying to you for aura points.</strong> Self-appointed titles, fabricated leadership positions, and unauthorized claims of Executive Board membership carry no legitimacy and will not be recognized by ColorStack UTD under any circumstances.
             </p>
-            <p className="mt-3 max-w-[65ch] text-base leading-7 text-[#3d4b43] lg:col-start-1">
-              To report an error, verify a leadership position, or request a correction, contact our President,{" "}
+            <p className="mt-3 text-base leading-7 text-[#3d4b43] lg:col-span-2">
+              To report false claims, fabricated leadership titles, or misrepresentation of Executive Board membership, verify an official position, or request a correction, please contact our President,{" "}
               <a className="font-semibold text-[#114634] underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#114634]" href="mailto:michael.katongole@utdallas.edu">Michael Katongole</a>, or our Faculty Advisor,{" "}
               <a className="font-semibold text-[#114634] underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#114634]" href="mailto:ravip@utdallas.edu">Dr. Ravi Prakash</a>.
             </p>

@@ -1,0 +1,120 @@
+/* Site-wide hover lift + glow. Classes are applied by src/lib/hover-glow.ts.
+   Five glows from the theme's chart colors (--chart-1..5), brightened so they read
+   on both the white/cream sections and the forest-green / near-black bands. */
+
+.cs-glow--ember  { --cs-glow: 236, 117, 36;  }  /* chart-1 · brand orange #EC7524 */
+.cs-glow--forest { --cs-glow: 38, 168, 112;  }  /* chart-2 · brand green #114634, lit up */
+.cs-glow--gold   { --cs-glow: 214, 170, 58;  }  /* chart-4 · gold #C9A84C */
+.cs-glow--lagoon { --cs-glow: 44, 150, 196;  }  /* chart-3 · teal-blue, lit up */
+.cs-glow--peach  { --cs-glow: 246, 160, 104; }  /* chart-5 · soft orange */
+
+/* Meet Us (/board): every glow is brand orange. The route is stamped on <html> by hover-glow.ts. */
+html[data-cs-route="/board"] .cs-hfx { --cs-glow: 236, 117, 36; }
+/* Any section can force a glow color: <section data-glow="ember"> (home "Meet The Eboard"). */
+[data-glow="ember"] .cs-hfx { --cs-glow: 236, 117, 36; }
+
+/* data-glow-shape="square": round photos ease into rounded squares on hover, so the glow
+   (which follows the frame's corners) reads square. Starts at 50% so the morph animates. */
+[data-glow-shape="square"] .cs-hfx--card.rounded-full { border-radius: 50%; }
+
+.cs-hfx {
+  --cs-lift: -16.9px;  /* lifts are 30% higher than the portfolio's -13px */
+  --cs-scale: 1.035;
+  --cs-ring: 0.6;      /* tight outline */
+  --cs-halo: 0.5;      /* close glow */
+  --cs-bloom: 0.34;    /* wide glow */
+  --cs-drop: 0.28;     /* dark shadow under the lift */
+  transition:
+    transform 260ms cubic-bezier(.2, .82, .25, 1),
+    box-shadow 260ms ease,
+    border-color 260ms ease,
+    text-shadow 260ms ease,
+    border-radius 260ms ease,
+    filter 260ms ease !important;
+}
+.cs-hfx--inline { display: inline-block; }
+/* Tiers: big cards lift most; wide panels and controls stay proportionate. */
+.cs-hfx--wide    { --cs-lift: -10.4px; --cs-scale: 1.012; --cs-halo: .42; --cs-bloom: .26; }
+.cs-hfx--control { --cs-lift: -6.5px;  --cs-scale: 1.05; }
+.cs-hfx--icon    { --cs-lift: -5.2px;  --cs-scale: 1.12; }
+.cs-hfx--text    { --cs-lift: -2.6px;  --cs-scale: 1; }
+/* Dark sections swallow light, so glows burn a little brighter there. */
+.cs-hfx--on-dark { --cs-ring: .75; --cs-halo: .62; --cs-bloom: .42; --cs-drop: .5; }
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .cs-hfx:is(:hover, :focus-visible) {
+    transform: translate3d(0, var(--cs-lift), 0) scale(var(--cs-scale)) !important;
+    z-index: 20;
+  }
+}
+
+/* Glow: ring + halo + bloom + drop shadow (the portfolio's four-layer recipe).
+   Mouse/trackpad only; on touch screens a tap would leave it stuck on. */
+@media (hover: hover) and (pointer: fine) {
+.cs-hfx:is(.cs-hfx--card, .cs-hfx--wide):is(:hover, :focus-visible, :focus-within) {
+  border-color: rgba(var(--cs-glow), .95) !important;
+  box-shadow:
+    0 0 0 2px rgba(var(--cs-glow), var(--cs-ring)),
+    0 0 24px 6px rgba(var(--cs-glow), var(--cs-halo)),
+    0 0 65px 15px rgba(var(--cs-glow), var(--cs-bloom)),
+    0 24px 44px -12px rgba(19, 15, 41, var(--cs-drop)) !important;
+}
+[data-glow-shape="square"] .cs-hfx--card.rounded-full:is(:hover, :focus-visible, :focus-within) {
+  border-radius: 18px;
+}
+.cs-hfx--control:is(:hover, :focus-visible) {
+  border-color: rgba(var(--cs-glow), .95) !important;
+  box-shadow:
+    0 0 0 2px rgba(var(--cs-glow), var(--cs-ring)),
+    0 0 14px 3px rgba(var(--cs-glow), var(--cs-halo)),
+    0 0 34px 8px rgba(var(--cs-glow), var(--cs-bloom)),
+    0 12px 22px -8px rgba(19, 15, 41, var(--cs-drop)) !important;
+}
+.cs-hfx--icon:is(:hover, :focus-visible) {
+  color: rgb(var(--cs-glow)) !important;
+  filter: drop-shadow(0 0 6px rgba(var(--cs-glow), .75)) drop-shadow(0 0 14px rgba(var(--cs-glow), .45));
+}
+.cs-hfx--icon:is(:hover, :focus-visible):where([class*="rounded"], [class*="border"]) {
+  filter: none;
+  box-shadow:
+    0 0 0 2px rgba(var(--cs-glow), var(--cs-ring)),
+    0 0 14px 3px rgba(var(--cs-glow), var(--cs-halo)),
+    0 0 28px 6px rgba(var(--cs-glow), var(--cs-bloom)) !important;
+}
+.cs-hfx--text:is(:hover, :focus-visible) {
+  text-shadow: 0 0 10px rgba(var(--cs-glow), .55), 0 0 22px rgba(var(--cs-glow), .3);
+}
+
+/* Inside a sliding carousel or image frame there is no room to lift: glow in place.
+   (Extra classes so this outranks the card/control/icon glows above.) */
+.cs-hfx.cs-hfx--contained:is(.cs-hfx--card, .cs-hfx--wide, .cs-hfx--control, .cs-hfx--icon):is(:hover, :focus-visible, :focus-within) {
+  filter: none;
+  transform: none !important;
+  box-shadow:
+    inset 0 0 0 2px rgba(var(--cs-glow), .9),
+    inset 0 0 34px rgba(var(--cs-glow), .45) !important;
+}
+
+/* An <img> can't draw an inset shadow over itself, so give contained images an outline. */
+img.cs-hfx--contained:is(:hover, :focus-visible) {
+  outline: 2px solid rgba(var(--cs-glow), .9);
+  outline-offset: -2px;
+}
+
+}
+.cs-hfx--contained img { transition: transform 320ms cubic-bezier(.2, .82, .25, 1), filter 320ms ease; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .cs-hfx--contained:hover img { transform: scale(1.045); filter: saturate(1.08); }
+}
+
+/* Keyboard users get the glow too (lift only where motion is allowed, above). */
+.cs-hfx:focus-visible { outline: 2px solid rgba(var(--cs-glow), .95); outline-offset: 3px; }
+
+/* Touch screens: just a brief brighten on press. */
+@media (hover: none), (pointer: coarse) {
+  .cs-hfx:active { filter: brightness(1.04); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cs-hfx, .cs-hfx--contained img { transition: none !important; }
+  .cs-hfx:hover, .cs-hfx--contained:hover img { transform: none !important; }
+}

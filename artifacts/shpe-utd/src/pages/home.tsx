@@ -513,7 +513,7 @@ function EboardPreview() {
   const visible = eboardMembers.slice(page * visibleCount, page * visibleCount + visibleCount);
 
   return (
-    <section className="review-board py-24 px-6">
+    <section className="review-board py-24 px-6" data-glow="ember" data-glow-shape="square">
       <div className="max-w-5xl mx-auto text-center">
         <motion.p
           variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }}

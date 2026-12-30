@@ -36,6 +36,7 @@ import leilaImg from "@assets/Leila_Igwegbe.jpg";
 import ahmedImg from "@assets/Ahmed_Izzeldin_Ahmed.png";
 import salamotImg from "@assets/Salamot_Fakoya.webp";
 import abdulImg from "@assets/Abdul_Kallon.webp";
+import halemaImg from "@assets/Halema.webp";
 
 export interface Officer {
   name: string;
@@ -147,4 +148,7 @@ export const leadershipSpring2027: Officer[] = [
 const springLeadershipNames = new Set(leadershipSpring2027.map(member => member.name));
 
 export const operationsSpring2027 = operations2026.filter(member => !springLeadershipNames.has(member.name));
-export const ambassadorsSpring2027 = ambassadors2026.filter(member => !springLeadershipNames.has(member.name));
+export const ambassadorsSpring2027: Ambassador[] = [
+  ...ambassadors2026.filter(member => !springLeadershipNames.has(member.name)),
+  { name: "Halema", image: halemaImg, linkedinUrl: "https://www.linkedin.com/in/halema-d-06034636a/" },
+];

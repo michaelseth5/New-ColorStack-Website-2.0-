@@ -119,6 +119,7 @@ export const ambassadors2026: Ambassador[] = [
   { name: "Musa Mudesir", image: musaImg, linkedinUrl: "https://www.linkedin.com/in/musamudesir/", internLogo: logoJnJ, internCompany: "Johnson & Johnson", internLogoZoom: true },
   { name: "Rodolfo Gonzalez", image: rodolfoImg, linkedinUrl: "https://www.linkedin.com/in/rjgx/", internLogo: logoJPMC, internCompany: "JPMC", internLogoZoom: true },
   { name: "Salamot Fakoya", image: salamotImg, linkedinUrl: "https://www.linkedin.com/in/salamotfakoya/" },
+  { name: "Halema Diab", image: halemaImg, linkedinUrl: "https://www.linkedin.com/in/halema-d-06034636a/" },
 ];
 
 // ── Shared ───────────────────────────────────────────────────────────────────
@@ -148,7 +149,4 @@ export const leadershipSpring2027: Officer[] = [
 const springLeadershipNames = new Set(leadershipSpring2027.map(member => member.name));
 
 export const operationsSpring2027 = operations2026.filter(member => !springLeadershipNames.has(member.name));
-export const ambassadorsSpring2027: Ambassador[] = [
-  ...ambassadors2026.filter(member => !springLeadershipNames.has(member.name)),
-  { name: "Halema", image: halemaImg, linkedinUrl: "https://www.linkedin.com/in/halema-d-06034636a/" },
-];
+export const ambassadorsSpring2027: Ambassador[] = ambassadors2026.filter(member => !springLeadershipNames.has(member.name));

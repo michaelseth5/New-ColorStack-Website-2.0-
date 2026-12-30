@@ -35,6 +35,7 @@ import alejandroImg from "@assets/Alejandro_Gomez_De_Mendieta.jpg";
 import leilaImg from "@assets/Leila_Igwegbe.jpg";
 import ahmedImg from "@assets/Ahmed_Izzeldin_Ahmed.png";
 import salamotImg from "@assets/Salamot_Fakoya.webp";
+import abdulImg from "@assets/Abdul_Kallon.webp";
 
 export interface Officer {
   name: string;
@@ -134,7 +135,7 @@ export const advisor: Officer = {
 // Reuse existing profiles where available, preserving the archived Fall roster.
 export const leadershipSpring2027: Officer[] = [
   { ...operations2026[0], title: "President" },
-  { name: "Abdul Kallon", title: "Vice President of Internal Affairs" },
+  { name: "Abdul Kallon", title: "Vice President of Internal Affairs", image: abdulImg },
   { ...operations2026[2], title: "Vice President of External Affairs" },
   { ...ambassadors2026[5], title: "Treasurer" },
   { ...leadership2026[0], title: "Founder" },

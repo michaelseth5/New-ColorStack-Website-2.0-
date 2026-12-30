@@ -138,6 +138,7 @@ export const leadershipSpring2027: Officer[] = [
   { name: "Abdul Kallon", title: "Vice President of Internal Affairs", image: abdulImg, linkedinUrl: "https://www.linkedin.com/in/abdul-k-kallon/" },
   { ...operations2026[2], title: "Vice President of External Affairs" },
   { ...ambassadors2026[5], title: "Treasurer" },
+  leadership2026[2], // Leila Igwegbe — Product Manager
   { ...leadership2026[0], title: "Founder" },
   leadership2026[3],
   leadership2026[4],

@@ -423,17 +423,17 @@
 }
 .review-mission h2, .review-board h2, .review-events h2 { font-size: clamp(2.4rem, 5vw, 4.75rem); line-height: .99; }
 .review-mission > div > div:first-child { margin-inline: 0; text-align: start; }
-.review-pillars { display: grid; gap: clamp(28px, 3vw, 36px); }
+.review-pillars { display: grid; gap: clamp(36px, 4vw, 48px); }
 .review-pillar {
   position: relative; min-width: 0; background: var(--pillar-bg, var(--chapter-white)); border-radius: 24px; overflow: hidden;
-  transition: translate .3s var(--review-ease), box-shadow .3s var(--review-ease);
+  transition: translate .3s var(--review-ease), scale .3s var(--review-ease), box-shadow .3s var(--review-ease);
 }
 .review-pillar-copy { padding: clamp(20px, 3vw, 36px); }
 .review-pillar h3 { color: var(--chapter-white); }
 .review-pillar p { color: rgb(255 255 255 / 85%); }
-.review-pillar[data-accent="orange"] { --pillar-accent: var(--review-orange); --pillar-bg: #EC7524; }
-.review-pillar[data-accent="green"] { --pillar-accent: var(--review-green); --pillar-bg: #114634; }
-.review-pillar[data-accent="mint"] { --pillar-accent: #1a1a1a; --pillar-bg: #1a1a1a; }
+.review-pillar[data-accent="orange"] { --pillar-accent: var(--review-orange); --pillar-bg: #EC7524; --pillar-glow: 236, 117, 36; }
+.review-pillar[data-accent="green"] { --pillar-accent: var(--review-green); --pillar-bg: #114634; --pillar-glow: 38, 168, 112; }
+.review-pillar[data-accent="mint"] { --pillar-accent: #1a1a1a; --pillar-bg: #1a1a1a; --pillar-glow: 214, 170, 58; }
 .review-pillar-icon { background: rgb(255 255 255 / 15%); color: var(--chapter-white); }
 .review-pillar[data-accent="orange"] .review-pillar-icon { color: var(--chapter-white); }
 .review-pillar[data-accent="mint"] .review-pillar-icon { color: var(--chapter-white); }
@@ -493,11 +493,15 @@
 @media (hover: hover) and (pointer: fine) {
   .review-pillar:hover {
     z-index: 2;
-    box-shadow: 0 20px 36px -14px rgb(17 70 52 / 25%), 0 0 28px rgb(236 117 36 / 16%);
+    box-shadow:
+      0 0 0 2px rgba(var(--pillar-glow, 236, 117, 36), .75),
+      0 0 24px 6px rgba(var(--pillar-glow, 236, 117, 36), .5),
+      0 0 65px 15px rgba(var(--pillar-glow, 236, 117, 36), .34),
+      0 24px 44px -12px rgba(19, 15, 41, .28);
   }
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .review-pillar:hover { translate: 0 -22px; }
+  .review-pillar:hover { translate: 0 -32px; scale: 1.025; }
 }
 @media (prefers-reduced-motion: reduce) {
   .review-route { animation: none; }

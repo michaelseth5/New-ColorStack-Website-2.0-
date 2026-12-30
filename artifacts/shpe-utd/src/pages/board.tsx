@@ -164,41 +164,47 @@ export default function Board() {
       </section>
 
       {/* Academic year and semester selectors */}
-      <div className="flex flex-col items-center gap-3 px-6 pt-10 pb-4">
-        <div role="group" aria-label="Academic year" className="inline-flex justify-center rounded-full bg-[#f0f0f0] p-1.5 gap-1">
-          {YEARS.map((year) => (
-            <button
-              key={year}
-              type="button"
-              onClick={() => setActiveYear(year)}
-              aria-pressed={activeYear === year}
-              className={`px-5 sm:px-7 py-2.5 rounded-full text-sm font-bold transition-all duration-200 ${
-                activeYear === year
-                  ? "bg-primary text-white shadow-sm"
-                  : "text-foreground/60 hover:text-foreground"
-              }`}
-            >
-              {year}
-            </button>
-          ))}
-        </div>
-        {activeYear === "2026 - 2027" && (
-          <div role="group" aria-label="Semester" className="inline-flex justify-center gap-1 rounded-full border border-[#114634]/20 bg-white p-1">
-            {SEMESTERS.map((semester) => (
+      <div data-no-glow className="mx-auto flex w-full max-w-[440px] flex-col gap-8 px-6 pt-12 pb-8 md:pt-14 md:pb-10">
+        <div className="flex flex-col gap-3">
+          <p id="board-academic-year-label" className="text-center text-sm font-semibold text-[#114634]">Academic year</p>
+          <div role="group" aria-labelledby="board-academic-year-label" className="grid grid-cols-2 gap-1.5 rounded-xl border border-[#114634]/10 bg-[#f3f5f4] p-1.5">
+            {YEARS.map((year) => (
               <button
-                key={semester}
+                key={year}
                 type="button"
-                onClick={() => setSelectedSemester(semester)}
-                aria-pressed={selectedSemester === semester}
-                className={`px-4 sm:px-6 py-2 rounded-full text-sm font-semibold transition-all duration-200 ${
-                  selectedSemester === semester
-                    ? "bg-[#114634] text-white shadow-sm"
-                    : "text-[#114634]/70 hover:bg-[#114634]/5"
+                onClick={() => setActiveYear(year)}
+                aria-pressed={activeYear === year}
+                className={`min-h-11 rounded-lg px-3 py-2.5 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#114634] ${
+                  activeYear === year
+                    ? "bg-[#114634] text-white"
+                    : "text-[#114634] hover:bg-white"
                 }`}
               >
-                {semester}
+                {year}
               </button>
             ))}
+          </div>
+        </div>
+        {activeYear === "2026 - 2027" && (
+          <div className="flex flex-col gap-2">
+            <p id="board-semester-label" className="text-center text-sm font-semibold text-[#114634]">Semester</p>
+            <div role="group" aria-labelledby="board-semester-label" className="grid grid-cols-2 border-b border-[#114634]/15">
+              {SEMESTERS.map((semester) => (
+                <button
+                  key={semester}
+                  type="button"
+                  onClick={() => setSelectedSemester(semester)}
+                  aria-pressed={selectedSemester === semester}
+                  className={`min-h-12 -mb-px border-b-[3px] px-2 py-3 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#114634] ${
+                    selectedSemester === semester
+                      ? "border-[#EC7524] font-bold text-[#114634]"
+                      : "border-transparent font-medium text-[#114634]/65 hover:text-[#114634] hover:bg-[#114634]/5"
+                  }`}
+                >
+                  {semester}
+                </button>
+              ))}
+            </div>
           </div>
         )}
       </div>

@@ -3,18 +3,7 @@ import { ChevronLeft, ChevronRight, Terminal, GitMerge, Globe, ChevronDown } fro
 import { Link } from "wouter";
 import { useEffect, useState, useCallback, useRef } from "react";
 
-import eboardHajar from "@assets/Hajar_Abdulkadir_1778782883426.jpg";
-import eboardOluwadamilare from "@assets/Oluwadamilare_Sunmola_1778782883429.jpg";
-import eboardMichael from "@assets/Michael_Katongole_1778782883428.png";
-import eboardRamzi from "@assets/Ramzi_Burhan_1778782883429.jpg";
-import eboardJose from "@assets/Jose_Rogel_1778782883427.png";
-import eboardHasset from "@assets/Hasset_Getachew_1778782883426.jpg";
-import eboardAnthonio from "@assets/Anthonio_Odonkor.jpg";
-import eboardTimage from "@assets/Timage_Abubaker_1778782883430.jpg";
-import eboardMayowa from "@assets/Mayowa_Akinyede.png";
-import eboardAlejandro from "@assets/Alejandro_Gomez_De_Mendieta.jpg";
-import eboardNoha from "@assets/Noha_Markose_1778782883428.jpg";
-import eboardMamoudou from "@assets/Mamoudou_Balde.jpg";
+import { leadershipSpring2027, operationsSpring2027 } from "../lib/board-roster";
 
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, "");
 const heroImg = `${BASE}/hero.jpg`;
@@ -472,34 +461,8 @@ function HeroWelcome() {
   );
 }
 
-interface EboardMember {
-  name: string;
-  title: string;
-  img: string;
-}
-
-/** Front row shown by default, in display order — Michael Katongole (President) sits in the
- * center (index 2 of 5). */
-const eboardFront: EboardMember[] = [
-  { name: "Jose Juan Rogel Ramirez", title: "Vice President", img: eboardJose },
-  { name: "Michael Katongole", title: "President", img: eboardMichael },
-  { name: "Hasset Getachew", title: "Treasurer", img: eboardHasset },
-  { name: "Anthonio Duke Odonkor", title: "Committee Chair / Corporate & Outreach Director", img: eboardAnthonio },
-];
-
-/** Remaining 2026–2027 officers (per the full roster on /board) the arrows rotate into. */
-const eboardMore: EboardMember[] = [
-  { name: "Hajar Abdulkadir", title: "Founder", img: eboardHajar },
-  { name: "Oluwadamilare Sunmola", title: "Founder", img: eboardOluwadamilare },
-  { name: "Timage Abubaker", title: "Public Communications", img: eboardTimage },
-  { name: "Mayowa Akinyede", title: "Tech Coordinator", img: eboardMayowa },
-  { name: "Alejandro Gomez De Mendieta", title: "Tech Coordinator", img: eboardAlejandro },
-  { name: "Noha Markose", title: "Historian", img: eboardNoha },
-  { name: "Mamoudou Balde", title: "Academic Chair", img: eboardMamoudou },
-  { name: "Ramzi Burhan", title: "Treasurer Deputy", img: eboardRamzi },
-];
-
-const eboardMembers: EboardMember[] = [...eboardFront, ...eboardMore];
+// Reuse the current roster so the homepage and the full board stay in sync.
+const eboardMembers = [...leadershipSpring2027, ...operationsSpring2027];
 
 function EboardPreview() {
   const [page, setPage] = useState(0);
@@ -535,7 +498,7 @@ function EboardPreview() {
           variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }}
           className="text-foreground/55 text-[0.95rem] mb-14 max-w-md mx-auto"
         >
-          The people building this chapter from the ground up.
+          Meet our Spring 2027 executive leadership and operations team.
         </motion.p>
 
         <div className="flex items-center justify-center gap-3 sm:gap-6 mb-4">
@@ -558,7 +521,13 @@ function EboardPreview() {
                 className="flex flex-col items-center w-[120px]"
               >
                 <div className="w-20 h-20 rounded-[20px] overflow-hidden mb-3 border-2 border-border/50 shadow-sm">
-                  <img src={member.img} alt={member.name} loading="lazy" decoding="async" className="w-full h-full object-cover object-top" />
+                  {member.image ? (
+                    <img src={member.image} alt={member.name} loading="lazy" decoding="async" className="w-full h-full object-cover object-top" />
+                  ) : (
+                    <div className="w-full h-full flex items-center justify-center bg-[#fdf4ee] text-xl font-bold text-[#114634]" aria-label={member.name}>
+                      {member.name.split(" ").map(part => part[0]).join("")}
+                    </div>
+                  )}
                 </div>
                 <p style={{ fontFamily: "'Fira Code', monospace" }} className="text-[0.58rem] text-(--chapter-orange-text) mb-1 leading-tight">
                   role = "{member.title}"

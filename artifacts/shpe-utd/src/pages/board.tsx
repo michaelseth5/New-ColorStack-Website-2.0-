@@ -1,137 +1,13 @@
 import { motion, useReducedMotion } from "framer-motion";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Linkedin, Mail } from "lucide-react";
 
-import logoBoA from "@assets/company_boa.svg";
-import logoCodePath from "@assets/company_codepath.webp";
-import logoCiti from "@assets/company_citi.png";
-import logoJPMC from "@assets/company_jpmc.jpg";
-import logoJnJ from "@assets/company_jnj.png";
-import logoPurdue from "@assets/company_purdue.jpg";
-import logoEA from "@assets/company_ea.svg";
-import logoStellantis from "@assets/company_stellantis.png";
-import logoMicrosoft from "@assets/company_microsoft.png";
-import logoCapitalOne from "@assets/company_capital_one.png";
-import logoCloudflare from "@assets/company_cloudflare2.png";
-import logoDatadog from "@assets/company_datadog.svg";
-
-import hajarImg from "@assets/Hajar_Abdulkadir_1778782883426.jpg";
-import oluwadamilareImg from "@assets/Oluwadamilare_Sunmola_1778782883429.jpg";
-import michaelImg from "@assets/Michael_Katongole_1778782883428.png";
-import ramziImg from "@assets/Ramzi_Burhan_1778782883429.jpg";
-import marwanImg from "@assets/Marwan_Hegazy_1778782883427.jpg";
-import nohaImg from "@assets/Noha_Markose_1778782883428.jpg";
-import akramImg from "@assets/Akram_Hassen_1778782883426.jpg";
-import musaImg from "@assets/Musa_Mudesir_1778782883428.jpg";
-import nadirImg from "@assets/Nadir_Muktar_1778782883428.jpg";
-import joseImg from "@assets/Jose_Rogel_1778782883427.png";
-import timageImg from "@assets/Timage_Abubaker_1778782883430.jpg";
-import hassetImg from "@assets/Hasset_Getachew_1778782883426.jpg";
-import raviImg from "@assets/Ravi_Prakash_1778782883429.jpg";
-import rodolfoImg from "@assets/Rodolfo_Gonzalez.jpg";
-import damianImg from "@assets/Damian_Aguilar.jpg";
-import mamoudouImg from "@assets/Mamoudou_Balde.jpg";
-import anthonioImg from "@assets/Anthonio_Odonkor.jpg";
-import elizabethImg from "@assets/Elizabeth_Gonzalez.jpg";
-import mayowaImg from "@assets/Mayowa_Akinyede.png";
-import ugonnaImg from "@assets/Ugonna_Anyalemechi.png";
-import alejandroImg from "@assets/Alejandro_Gomez_De_Mendieta.jpg";
-import leilaImg from "@assets/Leila_Igwegbe.jpg";
-import ahmedImg from "@assets/Ahmed_Izzeldin_Ahmed.png";
-import salamotImg from "@assets/Salamot_Fakoya.webp";
-
-interface Officer {
-  name: string;
-  title: string;
-  image: string;
-  classYear?: string;
-  bio?: string;
-  linkedinUrl?: string;
-  emailUrl?: string;
-  internLogo?: string;
-  internCompany?: string;
-  internLogoZoom?: boolean;
-  internLogoClass?: string;
-  internBadgeClass?: string;
-}
-
-interface Ambassador {
-  name: string;
-  title?: string;
-  image: string;
-  linkedinUrl?: string;
-  internLogo?: string;
-  internCompany?: string;
-  internLogoZoom?: boolean;
-  internLogoClass?: string;
-  internBadgeClass?: string;
-}
-
-// ── 2025 – 2026 ─────────────────────────────────────────────────────────────
-
-const leadership2025: Officer[] = [
-  { name: "Hajar Abdulkadir", title: "Co-President", image: hajarImg, linkedinUrl: "https://www.linkedin.com/in/hajarabdulkadir/" },
-  { name: "Oluwadamilare Sunmola", title: "Co-President", image: oluwadamilareImg, linkedinUrl: "https://www.linkedin.com/in/oluwadamilare-sunmola/" },
-  { name: "Michael Katongole", title: "Vice President", image: michaelImg, linkedinUrl: "https://www.linkedin.com/in/michael-k-65b1a8222/" },
-  { name: "Ramzi Burhan", title: "Treasurer", image: ramziImg, linkedinUrl: "https://www.linkedin.com/in/ramziburhan/" },
-  { name: "Marwan Hegazy", title: "Secretary", image: marwanImg, linkedinUrl: "https://www.linkedin.com/in/marwan-hegazy/" },
-];
-
-const operations2025: Officer[] = [
-  { name: "Noha Markose", title: "Public Communications", image: nohaImg, linkedinUrl: "https://www.linkedin.com/in/nohamarkose/" },
-  { name: "Akram Hassen", title: "Academic & Career Chair", image: akramImg, linkedinUrl: "https://www.linkedin.com/in/akram-hassen/" },
-  { name: "Musa Mudesir", title: "Corporate & Outreach", image: musaImg, linkedinUrl: "https://www.linkedin.com/in/musamudesir/" },
-];
-
-const ambassadors2025: Ambassador[] = [
-  { name: "Jose Rogel", image: joseImg, linkedinUrl: "https://www.linkedin.com/in/jose-rogel/" },
-  { name: "Timage Abubaker", image: timageImg, linkedinUrl: "https://www.linkedin.com/in/timage-abubakar/" },
-  { name: "Rodolfo Gonzalez", image: rodolfoImg, linkedinUrl: "https://www.linkedin.com/in/rjgx/" },
-  { name: "Hasset Getachew", image: hassetImg, linkedinUrl: "https://www.linkedin.com/in/hassetgetachew/" },
-  { name: "Damian Aguilar", image: damianImg, linkedinUrl: "https://www.linkedin.com/in/damianaguilar2004/" },
-  { name: "Mamoudou Balde", image: mamoudouImg, linkedinUrl: "https://www.linkedin.com/in/m-balde/" },
-  { name: "Nadir Muktar", image: nadirImg, linkedinUrl: "https://www.linkedin.com/in/nadirmuktar/" },
-];
-
-// ── 2026 – 2027 ─────────────────────────────────────────────────────────────
-
-const leadership2026: Officer[] = [
-  { name: "Michael Katongole", title: "President", image: michaelImg, linkedinUrl: "https://www.linkedin.com/in/michael-k-65b1a8222/", internLogo: logoCiti, internCompany: "Citi" },
-  { name: "Jose Rogel", title: "Vice President", image: joseImg, linkedinUrl: "https://www.linkedin.com/in/jose-rogel/", internLogo: logoCloudflare, internCompany: "Cloudflare", internLogoZoom: true },
-  { name: "Leila Igwegbe", title: "Product Manager", image: leilaImg, linkedinUrl: "https://www.linkedin.com/in/leila-igwegbe/", internLogo: logoDatadog, internCompany: "Datadog", internLogoZoom: true },
-  { name: "Hajar Abdulkadir", title: "Founder", image: hajarImg, linkedinUrl: "https://www.linkedin.com/in/hajarabdulkadir/", internLogo: logoJPMC, internCompany: "JPMC", internLogoZoom: true },
-  { name: "Oluwadamilare Sunmola", title: "Founder", image: oluwadamilareImg, linkedinUrl: "https://www.linkedin.com/in/oluwadamilare-sunmola/", internLogo: logoCapitalOne, internCompany: "Capital One", internLogoZoom: true },
-];
-
-const operations2026: Officer[] = [
-  { name: "Hasset Getachew", title: "Treasurer", image: hassetImg, linkedinUrl: "https://www.linkedin.com/in/hassetgetachew/", internLogo: logoCodePath, internCompany: "TIP Fellow @ CodePath", internLogoZoom: true },
-  { name: "Timage Abubaker", title: "Public Communications", image: timageImg, linkedinUrl: "https://www.linkedin.com/in/timage-abubakar/", internLogo: logoBoA, internCompany: "Bank of America", internBadgeClass: "w-16 h-9", internLogoClass: "w-full h-full object-contain" },
-  { name: "Anthonio Odonkor", title: "Corporate & Outreach Director", image: anthonioImg, linkedinUrl: "https://www.linkedin.com/in/anthonio-odonkor-795315359/", internLogo: logoCodePath, internCompany: "TIP Fellow @ CodePath", internLogoZoom: true },
-  { name: "Mayowa Akinyede", title: "Tech Coordinator", image: mayowaImg, linkedinUrl: "https://www.linkedin.com/in/mayowa-akinyede-cs/", internLogo: logoEA, internCompany: "EA Sports", internLogoZoom: true },
-  { name: "Alejandro Gomez De Mendieta", title: "Tech Coordinator", image: alejandroImg, linkedinUrl: "https://www.linkedin.com/in/alejandro-gomez-de-mendieta/", internLogo: logoPurdue, internCompany: "Purdue", internLogoZoom: true },
-  { name: "Noha Markose", title: "Historian", image: nohaImg, linkedinUrl: "https://www.linkedin.com/in/nohamarkose/", internLogo: logoCodePath, internCompany: "TIP Fellow @ CodePath", internLogoZoom: true },
-  { name: "Mamoudou Balde", title: "Academic Chair", image: mamoudouImg, linkedinUrl: "https://www.linkedin.com/in/m-balde/", internLogo: logoStellantis, internCompany: "Stellantis", internLogoZoom: true },
-  { name: "Ramzi Burhan", title: "Treasurer Deputy", image: ramziImg, linkedinUrl: "https://www.linkedin.com/in/ramziburhan/", internLogo: logoMicrosoft, internCompany: "Microsoft", internLogoZoom: true },
-];
-
-const ambassadors2026: Ambassador[] = [
-  { name: "Ugonna Anyalemechi", image: ugonnaImg, linkedinUrl: "https://www.linkedin.com/in/ugonna-anyalemechi/", internLogo: logoJPMC, internCompany: "JPMC", internLogoZoom: true },
-  { name: "Elizabeth Gonzalez", image: elizabethImg, linkedinUrl: "https://www.linkedin.com/in/anais-elizabeth-gonzalez/", internLogo: logoJPMC, internCompany: "JPMC", internLogoZoom: true },
-  { name: "Ahmed (Izzeldin) Ahmed", title: "Mentor", image: ahmedImg, linkedinUrl: "https://www.linkedin.com/in/ahmed-ahmed-03078a279/", internLogo: logoCiti, internCompany: "Citi" },
-  { name: "Musa Mudesir", image: musaImg, linkedinUrl: "https://www.linkedin.com/in/musamudesir/", internLogo: logoJnJ, internCompany: "Johnson & Johnson", internLogoZoom: true },
-  { name: "Rodolfo Gonzalez", image: rodolfoImg, linkedinUrl: "https://www.linkedin.com/in/rjgx/", internLogo: logoJPMC, internCompany: "JPMC", internLogoZoom: true },
-  { name: "Salamot Fakoya", image: salamotImg, linkedinUrl: "https://www.linkedin.com/in/salamotfakoya/" },
-];
-
-// ── Shared ───────────────────────────────────────────────────────────────────
-
-const advisor: Officer = {
-  name: "Dr. Ravi Prakash",
-  title: "Faculty Advisor",
-  image: raviImg,
-  linkedinUrl: "https://www.linkedin.com/in/ravi-prakash-8521b8/",
-  emailUrl: "mailto:ravip@utdallas.edu",
-};
+import {
+  leadership2025, operations2025, ambassadors2025,
+  leadership2026, operations2026, ambassadors2026,
+  leadershipSpring2027, operationsSpring2027, ambassadorsSpring2027,
+  advisor, type Officer,
+} from "../lib/board-roster";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
@@ -154,11 +30,17 @@ function OfficerCard({ officer, index }: { officer: Officer; index: number }) {
     >
       {/* Photo */}
       <div className="w-full aspect-square overflow-hidden bg-[#fdf4ee] relative">
-        <img
-          src={officer.image}
-          alt={officer.name}
-          className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
-        />
+        {officer.image ? (
+          <img
+            src={officer.image}
+            alt={officer.name}
+            className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+          />
+        ) : (
+          <div className="w-full h-full flex items-center justify-center text-4xl font-bold text-[#114634]" aria-label={officer.name}>
+            {officer.name.split(" ").map(part => part[0]).join("")}
+          </div>
+        )}
         <div className="absolute bottom-0 left-0 right-0 h-1 bg-primary" />
       </div>
 
@@ -240,48 +122,19 @@ function SectionHeading({ label, title }: { label: string; title: string }) {
   );
 }
 
-const YEARS = ["2025 - 2026", "2026 - 2027"] as const;
-type Year = typeof YEARS[number];
+const SEMESTERS = ["2025 - 2026", "Fall 2026", "Spring 2027"] as const;
+type Semester = typeof SEMESTERS[number];
 
-const ROSTER_COUNTER_START = Date.UTC(2026, 10, 17);
-const MILLISECONDS_PER_DAY = 86_400_000;
-const DALLAS_DATE = new Intl.DateTimeFormat("en-US", {
-  timeZone: "America/Chicago",
-  year: "numeric",
-  month: "numeric",
-  day: "numeric",
-});
-const ROSTER_DISPLAY_DATE = new Intl.DateTimeFormat("en-US", {
-  timeZone: "UTC",
-  year: "numeric",
-  month: "long",
-  day: "numeric",
-});
-
-function rosterUpdate(now: Date) {
-  const parts = DALLAS_DATE.formatToParts(now);
-  const year = Number(parts.find(part => part.type === "year")?.value);
-  const month = Number(parts.find(part => part.type === "month")?.value);
-  const day = Number(parts.find(part => part.type === "day")?.value);
-  const today = Date.UTC(year, month - 1, day);
-  const daysSinceStart = (today - ROSTER_COUNTER_START) / MILLISECONDS_PER_DAY;
-  const days = 9 + Math.max(0, daysSinceStart) % 7;
-  return { days, date: new Date(today - days * MILLISECONDS_PER_DAY) };
-}
+const rosters = {
+  "2025 - 2026": { leadership: leadership2025, operations: operations2025, ambassadors: ambassadors2025 },
+  "Fall 2026": { leadership: leadership2026, operations: operations2026, ambassadors: ambassadors2026 },
+  "Spring 2027": { leadership: leadershipSpring2027, operations: operationsSpring2027, ambassadors: ambassadorsSpring2027 },
+};
 
 export default function Board() {
-  const [activeYear, setActiveYear] = useState<Year>("2026 - 2027");
-  const [update, setUpdate] = useState(() => rosterUpdate(new Date()));
+  const [activeSemester, setActiveSemester] = useState<Semester>("Spring 2027");
   const reduceMotion = useReducedMotion();
-
-  useEffect(() => {
-    const timer = window.setInterval(() => setUpdate(rosterUpdate(new Date())), 60_000);
-    return () => window.clearInterval(timer);
-  }, []);
-
-  const leadership = activeYear === "2025 - 2026" ? leadership2025 : leadership2026;
-  const operations = activeYear === "2025 - 2026" ? operations2025 : operations2026;
-  const ambassadors = activeYear === "2025 - 2026" ? ambassadors2025 : ambassadors2026;
+  const { leadership, operations, ambassadors } = rosters[activeSemester];
 
   return (
     <div className="min-h-screen bg-background w-full">
@@ -306,7 +159,7 @@ export default function Board() {
         </div>
       </section>
 
-      {activeYear === "2026 - 2027" && (
+      {activeSemester === "Spring 2027" && (
         <section className="container mx-auto mt-8 mb-4 max-w-6xl px-6 md:mt-10 md:mb-5" aria-labelledby="official-board-notice">
           <motion.div
             initial={reduceMotion ? false : { opacity: 0, y: 8 }}
@@ -316,49 +169,45 @@ export default function Board() {
             className="relative overflow-hidden rounded-2xl border border-[#114634]/20 bg-white px-5 py-6 shadow-[0_3px_12px_rgba(17,70,52,0.06)] before:absolute before:inset-y-0 before:left-0 before:w-[3px] before:bg-[#EC7524] before:content-[''] sm:px-8 sm:py-7 lg:grid lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-x-8"
           >
             <h2 id="official-board-notice" className="text-xl font-bold leading-snug text-[#114634]">
-              Official 2026-2027 Executive Board
+              Official Spring 2027 Executive Board
             </h2>
             <p className="mt-3 text-base leading-7 text-[#3d4b43] lg:col-span-2">
-              Effective September 1, 2026, this roster serves as the official and authoritative record of ColorStack UTD's Executive Board for the 2026-2027 academic year, superseding all previous rosters and leadership appointments.
+              This roster records ColorStack UTD's executive leadership for the Spring 2027 semester. Previous leadership rosters remain available in the semester archive.
             </p>
             <p className="mt-3 text-base leading-7 text-[#3d4b43] lg:col-span-2">
               If someone claims to hold a current leadership position and their name or title does not appear on this roster, <strong>they're lying to you for aura points.</strong> Self-appointed titles, fabricated leadership positions, and unauthorized claims of Executive Board membership carry no legitimacy and will not be recognized by ColorStack UTD under any circumstances.
             </p>
             <p className="mt-3 text-base leading-7 text-[#3d4b43] lg:col-span-2">
-              To report false claims, fabricated leadership titles, or misrepresentation of Executive Board membership, verify an official position, or request a correction, please contact our President,{" "}
-              <a className="font-semibold text-[#114634] underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#114634]" href="mailto:michael.katongole@utdallas.edu">Michael Katongole</a>, or our Faculty Advisor,{" "}
+              To verify an official position or request a correction, please contact our Faculty Advisor,{" "}
               <a className="font-semibold text-[#114634] underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#114634]" href="mailto:ravip@utdallas.edu">Dr. Ravi Prakash</a>.
             </p>
             <div className="mt-4 inline-flex flex-col items-center gap-1 text-[#114634] lg:col-start-2 lg:row-start-1 lg:mt-0 lg:self-start">
-              <span className="rounded-full border border-[#114634]/15 bg-[#114634]/5 px-3 py-1.5 text-sm font-medium">
-                Last updated {update.days} days ago
-              </span>
-              <time className="text-xs" dateTime={update.date.toISOString().slice(0, 10)}>
-                {ROSTER_DISPLAY_DATE.format(update.date)}
-              </time>
+              <span className="rounded-full border border-[#114634]/15 bg-[#114634]/5 px-3 py-1.5 text-sm font-medium">Last updated</span>
+              <time className="text-xs" dateTime="2026-12-29">December 29, 2026</time>
             </div>
           </motion.div>
         </section>
       )}
 
-      {/* Year selector */}
+      {/* Semester selector */}
       <div
         className={`flex justify-center px-6 ${
-          activeYear === "2026 - 2027" ? "pt-4 pb-10" : "py-10"
+          activeSemester === "Spring 2027" ? "pt-4 pb-10" : "py-10"
         }`}
       >
-        <div className="inline-flex bg-[#f0f0f0] rounded-full p-1.5 gap-1">
-          {YEARS.map((year) => (
+        <div className="inline-flex flex-wrap justify-center bg-[#f0f0f0] rounded-2xl sm:rounded-full p-1.5 gap-1">
+          {SEMESTERS.map((semester) => (
             <button
-              key={year}
-              onClick={() => setActiveYear(year)}
-              className={`px-6 py-2.5 rounded-full text-sm font-bold transition-all duration-200 ${
-                activeYear === year
+              key={semester}
+              onClick={() => setActiveSemester(semester)}
+              aria-pressed={activeSemester === semester}
+              className={`px-4 sm:px-6 py-2.5 rounded-full text-sm font-bold transition-all duration-200 ${
+                activeSemester === semester
                   ? "bg-primary text-white shadow-sm"
                   : "text-foreground/60 hover:text-foreground"
               }`}
             >
-              {year}
+              {semester}
             </button>
           ))}
         </div>

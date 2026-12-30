@@ -176,7 +176,7 @@ export default function Board() {
                 aria-pressed={activeYear === year}
                 className={`min-h-11 rounded-lg px-3 py-2.5 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#114634] ${
                   activeYear === year
-                    ? "bg-[#114634] text-white"
+                    ? "bg-[#fff0e4] text-[#8a3907] ring-1 ring-[#EC7524]/60 shadow-[0_0_10px_rgba(236,117,36,0.22)]"
                     : "text-[#114634] hover:bg-white"
                 }`}
               >

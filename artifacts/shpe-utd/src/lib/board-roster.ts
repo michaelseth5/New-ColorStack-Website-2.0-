@@ -137,7 +137,7 @@ export const advisor: Officer = {
 // Reuse existing profiles where available, preserving the archived Fall roster.
 export const leadershipSpring2027: Officer[] = [
   { ...operations2026[0], title: "President" },
-  { name: "Abdul Kallon", title: "Vice President of Internal Affairs", image: abdulImg, linkedinUrl: "https://www.linkedin.com/in/abdul-k-kallon/" },
+  { name: "Abdul Kallon", title: "Vice President of Internal Affairs", image: abdulImg, linkedinUrl: "https://www.linkedin.com/in/abdul-k-kallon/", internLogo: logoCapitalOne, internCompany: "Capital One", internLogoZoom: true },
   { ...operations2026[2], title: "Vice President of External Affairs" },
   { ...ambassadors2026[5], title: "Treasurer" },
   leadership2026[2], // Leila Igwegbe — Product Manager
